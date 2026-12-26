@@ -177,7 +177,7 @@ $sql[] = "CREATE TABLE ".$wpdb->prefix."wc_railticket_followupprod (
     use_choice int(1) NOT NULL,
     data text NOT NULL,
     PRIMARY KEY  (id),
-    UNIQUE KEY product (product_id))
+    KEY product (product_id))
 ".$charset_collate.";";
 
 $sql[] = "CREATE TABLE ".$wpdb->prefix."wc_railticket_manualbook (
