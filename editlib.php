@@ -526,6 +526,7 @@ function railticket_showcalendaredit($year, $month) {
     $render->days = array();
     $render->url =  railticket_get_page_url();
 
+    $dateofjourney = false;
     for ($day = 1; $day < $daysinmonth + 1; $day++) {
         $time = mktime(0, 0, 0, $month, $day, $year);
         $dateofjourney = date('Y-m-d', $time);
@@ -560,6 +561,12 @@ function railticket_showcalendaredit($year, $month) {
         $data->minprice = $bookableday->get_min_price();
 
         $render->days[] = $data;
+    }
+    
+    if (count($render->days) == 0) {
+        if (\wc_railticket\Timetable::get_timetable_revision($dateofjourney) == false) {
+            $render->nodays = 'Timetable revision not found for: ' . $dateofjourney;
+        }
     }
 
     $timetables = \wc_railticket\Timetable::get_timetables();
