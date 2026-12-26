@@ -177,7 +177,7 @@ function railticket_custom_price_to_cart_item( $cart_object ) {
 }
 
 function railticket_remove_quantity_fields( $return, $product ) {
-    switch ( $product->product_type ) {
+    switch ( $product->get_type()) {
         case "railticket":
         case "railticketfollowup":
             return true;
@@ -191,7 +191,7 @@ function railticket_custom_price_fields( $price, $product ) {
         return $price;
     }
 
-    switch ( $product->product_type ) {
+    switch ($product->get_type()) {
         case "railticket":
             return "";
         case "railticketfollowup":
