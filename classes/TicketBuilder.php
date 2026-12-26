@@ -784,17 +784,19 @@ class TicketBuilder {
             $nexttrains = \wc_railticket\BookableDay::get_next_bookable_dates($this->tomorrow->format('Y-m-d'), $toshow);
         }
 
-        foreach ($nexttrains as $t) {
-            $date = \DateTime::createFromFormat("Y-m-d", $t->date, $this->railticket_timezone);
+        if ($nexttrains) {
+            foreach ($nexttrains as $t) {
+                $date = \DateTime::createFromFormat("Y-m-d", $t->date, $this->railticket_timezone);
 
-            $str .= "<input type='button' value='".$date->format('j-M-Y')."' title='Click to travel on ".$date->format('j-M-Y')."' ".
-                "class='railticket_datebuttons' data='".$date->format("Y-m-d")."' />";
-            if ($act == false) {
-                $str .= '&nbsp;';
-            } else {
-                $str .= '<br />';
+                $str .= "<input type='button' value='".$date->format('j-M-Y')."' title='Click to travel on ".$date->format('j-M-Y')."' ".
+                    "class='railticket_datebuttons' data='".$date->format("Y-m-d")."' />";
+                if ($act == false) {
+                    $str .= '&nbsp;';
+                } else {
+                    $str .= '<br />';
+                }
+                $act = !$act;
             }
-            $act = !$act;
         }
 
         $str .= "</form></div>".
