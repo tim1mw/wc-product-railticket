@@ -68,12 +68,19 @@ class Timetable {
 
         return $alltt;
     }
+    
+    public static function get_timetable_revision($date) {
+        global $wpdb;
+        return $wpdb->get_var("SELECT id FROM {$wpdb->prefix}wc_railticket_ttrevisions WHERE ".
+            "datefrom <= '".$date."' AND dateto >= '".$date."'");
+    }
 
-    public static function get_timetable_by_date($date) {
+    public static function get_timetable_by_date($date, $revision = false) {
         global $wpdb;
 
-        $revision = $wpdb->get_var("SELECT id FROM {$wpdb->prefix}wc_railticket_ttrevisions WHERE ".
-            "datefrom <= '".$date."' AND dateto >= '".$date."'");
+        if ($revision == false) {
+            $revision = self::get_timetable_revision($date);
+        }
         $ttid = $wpdb->get_var("SELECT timetableid FROM {$wpdb->prefix}wc_railticket_dates WHERE date = '".$date."'");
 
         if (!$revision || !$ttid) {
