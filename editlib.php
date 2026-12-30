@@ -99,7 +99,7 @@ function railticket_view_bookings() {
     wp_enqueue_style('railticket_style');
     if (array_key_exists('action', $_REQUEST)) {
         switch($_REQUEST['action']) {
-            case 'cancelcollected';
+            case 'cancelcollected':
                 railticket_mark_ticket(false);
                 break;
             case 'collected':
@@ -132,13 +132,13 @@ function railticket_view_bookings() {
             case 'viewordersummary':
                 railticket_get_ordersummary(false);
                 return;
-            case 'deletemanual';
+            case 'deletemanual':
                 railticket_delete_manual_order();
                 break;
             case 'saveordernote':
                 railticket_save_order_note();
                 break;
-            case 'editorderbook';
+            case 'editorderbook':
                 railticket_show_edit_order();
                 break;
             case 'rebookall':
